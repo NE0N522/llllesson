@@ -225,7 +225,7 @@ pre{max-width:100%;overflow-x:auto}.v3-step,.v3-step-copy,.v3-info-section,.v3-t
 .playground-example-note { max-width: 70ch; color: var(--v3-muted) !important; font-size: 11px !important; line-height: 1.45; }
 .playground-example-switcher { min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; border-color: var(--v3-line); background: var(--surface-panel); }
 .playground-example-button { min-width: 150px; flex: 0 0 150px; border-color: var(--v3-line); color: var(--v3-muted); background: var(--surface-card); }
-.playground-example-button[aria-pressed="true"] { border-color: var(--brand-600); color: var(--brand-700); background: var(--brand-soft); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600) 16%, transparent); }
+.playground-example-button[aria-pressed="true"] { border-color: var(--brand-600); color: var(--brand-700); background: var(--brand-soft); box-shadow: none; }
 .playground-example-button[aria-pressed="true"] span { color: var(--brand-700); }
 .playground-tabs { border-bottom: 1px solid var(--v3-line); background: #20283a; }
 .playground-tabs[hidden] { display: none !important; }

@@ -153,14 +153,19 @@ pre, code, .cm-editor, .playground-editor textarea, .home-card-topic-list code {
 }
 .v3-brand, .account-brand { color: var(--ink-primary); }
 .v3-brand-mark, .account-brand-mark { box-shadow: var(--elevation-2); }
-.v3-button, .account-button {
-  border-color: color-mix(in srgb, var(--brand-700) 72%, #1a2d57) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-500) 72%, white), var(--brand-600)) !important;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--brand-700) 82%, #182647), var(--elevation-2), 0 1px 0 rgb(255 255 255 / 22%) inset !important;
-  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), filter var(--motion-fast) var(--ease-standard);
+.v3-button:not(.v3-button-secondary), .account-button {
+  border: 1px solid var(--brand-600) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background: var(--brand-600) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
 }
-.v3-button:hover, .account-button:hover { transform: translateY(-1px); box-shadow: 0 3px 0 color-mix(in srgb, var(--brand-700) 82%, #182647), var(--elevation-3), 0 1px 0 rgb(255 255 255 / 24%) inset !important; }
-.v3-button:active, .account-button:active { transform: translateY(1px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-700) 82%, #182647), var(--elevation-1) !important; }
+.v3-button:not(.v3-button-secondary):hover, .account-button:hover { border-color: var(--brand-700) !important; color: #fff !important; background: var(--brand-700) !important; box-shadow: none !important; transform: none !important; }
+.v3-button:not(.v3-button-secondary):active, .account-button:active { box-shadow: none !important; transform: none !important; }
+.v3-button.v3-button-secondary { border: 1px solid var(--line-default) !important; border-radius: 10px !important; color: var(--ink-primary) !important; background: var(--surface-card) !important; box-shadow: none !important; transform: none !important; }
+.v3-button.v3-button-secondary:hover { border-color: var(--brand-600) !important; color: var(--brand-700) !important; background: var(--brand-soft) !important; box-shadow: none !important; transform: none !important; }
 .home-progress-card, .home-card, .v3-step, .v3-info-section, .reference-card, .account-panel, .account-class-card, .account-assignment-card {
   box-shadow: var(--elevation-2);
   transition: box-shadow var(--motion-standard) var(--ease-standard), transform var(--motion-standard) var(--ease-standard), border-color var(--motion-standard) var(--ease-standard);
