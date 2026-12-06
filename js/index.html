@@ -16,15 +16,22 @@
   <script src="../assets/app/js-course.js" defer></script>
 </head>
 <body class="js-course-home">
-  <a class="v3-skip-link" href="#js-lessons">Перейти к урокам JavaScript</a>
+  <a class="v3-skip-link" href="#js-paths">Перейти к выбору маршрута JavaScript</a>
   <header class="v3-header"><div class="v3-header-inner">
     <a class="v3-brand" href="../index.html" aria-label="Код по полочкам — курс HTML и CSS"><span class="v3-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>код по полочкам</span></a>
-    <nav class="v3-header-nav" aria-label="Основная навигация"><a class="v3-reference" href="../index.html">HTML и CSS</a><a class="v3-reference js-entry-link" href="index.html" aria-current="page">JS</a><a href="reference.html">Справочник JS</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button></nav>
+    <nav class="v3-header-nav" aria-label="Основная навигация"><a class="v3-reference" href="../index.html">HTML и CSS</a><a class="v3-reference js-entry-link" href="index.html" aria-current="page">JS</a><a class="v3-reference" href="lessons.html">Lessons</a><a class="v3-reference" href="reference.html">Справочник JS</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button></nav>
   </div></header>
   <main>
     <section class="js-hero"><div class="js-shell js-hero-grid">
       <div><span class="v3-block-label">JAVASCRIPT · ПОШАГОВО</span><h1>От первой строки в консоли до работающей страницы</h1><p>Разбирай тему небольшими шагами, запускай примеры и наблюдай, как JavaScript считает, принимает решения и реагирует на действия человека.</p><div class="home-hero-actions"><a class="v3-button" href="lesson.html?lesson=17">Начать JavaScript <span aria-hidden="true">→</span></a><a class="home-secondary" href="#js-lessons">Вся программа</a></div><div class="home-stats"><span><strong data-js-lesson-count>32</strong> урока из программы</span><span><strong data-js-module-count>8</strong> учебных блоков</span><span><strong>Консоль + браузер</strong> примеры</span></div></div>
       <aside class="js-route-card"><div class="js-route-eyebrow"><span class="js-route-mark" aria-hidden="true">JS</span><span>ТВОЙ МАРШРУТ</span></div><h2>Сначала логика, потом интерфейс</h2><p data-js-progress-copy>Пройди темы по порядку или выбери нужную. Отметки сохраняются только в этом браузере.</p><div class="home-progress-track" role="progressbar" aria-label="Прогресс курса JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-js-progress-bar></span></div><small data-js-progress-count>0 из 32 уроков пройдено</small><a class="js-reference-cta" href="reference.html">Открыть справочник JS <span aria-hidden="true">→</span></a></aside>
+    </div></section>
+    <section class="js-paths" id="js-paths" aria-labelledby="js-paths-title"><div class="js-shell">
+      <div class="js-paths-heading"><div><span class="v3-block-label">ВЫБЕРИ ФОРМАТ</span><h2 id="js-paths-title">Два маршрута по JavaScript</h2></div><p>Можно пройти оба: один объясняет язык по шагам, второй показывает его на учебных проектах из папки.</p></div>
+      <div class="js-path-grid">
+        <a class="js-path-card" href="#js-lessons"><span class="js-path-number">01 · ОСНОВНОЙ КУРС</span><span class="js-path-icon" aria-hidden="true">JS</span><h3>Курс JavaScript</h3><p>32 интерактивных урока: понятия, короткие примеры, консоль и работающая страница.</p><span class="js-path-tags"><code>переменные</code><code>массивы</code><code>DOM</code><code>события</code></span><span class="js-path-action">Открыть программу <span aria-hidden="true">→</span></span></a>
+        <a class="js-path-card js-path-card-projects" href="lessons.html"><span class="js-path-number">02 · ПРАКТИЧЕСКИЙ МАРШРУТ</span><span class="js-path-icon" aria-hidden="true">&lt;/&gt;</span><h3>Lessons по проектам</h3><p>Темы и проекты из папки <strong>2.JavaScript</strong>: от условий и циклов до API, Telegram и больших сайтов.</p><span class="js-path-tags"><code>DOM</code><code>fetch</code><code>localStorage</code><code>проекты</code></span><span class="js-path-action">Посмотреть темы <span aria-hidden="true">→</span></span></a>
+      </div>
     </div></section>
     <section class="js-program" id="js-lessons"><div class="js-shell">
       <div class="js-program-heading"><div><span class="v3-block-label">ПРОГРАММА КУРСА</span><h2>Выбери урок</h2></div><p>В карточке указаны главная тема и конкретные инструменты урока. Первые два материала посвящены Git и повторению перед контрольной из исходной программы.</p></div>
@@ -33,6 +40,6 @@
     </div></section>
     <section class="js-reference-strip"><div class="js-shell js-reference-strip-inner"><div><span class="v3-block-label">БЫСТРАЯ ПОДСКАЗКА</span><h2>Забыл, что делает метод?</h2><p>В справочнике JavaScript собраны понятия, операторы, методы массивов и DOM-события. Ищи по слову, типу или частоте.</p></div><a class="v3-button v3-button-secondary" href="reference.html">Открыть справочник →</a></div></section>
   </main>
-  <footer class="v3-footer"><div class="js-shell v3-footer-inner"><span>Код по полочкам · JavaScript для начинающих</span><a href="../index.html">К курсу HTML и CSS ↑</a><a href="reference.html">Справочник JavaScript</a></div></footer>
+  <footer class="v3-footer"><div class="js-shell v3-footer-inner"><span>Код по полочкам · JavaScript для начинающих</span><a href="../index.html">К курсу HTML и CSS ↑</a><a href="lessons.html">Lessons по проектам</a><a href="reference.html">Справочник JavaScript</a></div></footer>
 </body>
 </html>

@@ -227,3 +227,146 @@ body.js-course-home,body.js-lesson-page,body.js-reference-page{--js-accent:#d6a3
 :root[data-theme="dark"] .js-mobile-switcher{border-color:#51482f;background:#242a34}
 :root[data-theme="dark"] .js-mobile-switcher button{color:#e8d9ab}
 :root[data-theme="dark"] .js-mobile-switcher button[aria-pressed="true"]{color:#302307;background:#d7a72a}
+
+/* A clear choice between the structured course and archive-based practice. */
+.js-paths{padding:46px 0 52px;border-block:1px solid #eee5c9;background:linear-gradient(180deg,#fffdf7 0%,#fbf8ed 100%)}
+.js-paths-heading,.js-lessons-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:18px}
+.js-paths-heading h2,.js-lessons-heading h2{margin:7px 0 0;color:#32280f;font-size:clamp(25px,3vw,34px);letter-spacing:-.045em}
+.js-paths-heading>p,.js-lessons-heading>p{max-width:540px;margin:0;color:#626d7e;font-size:13px;line-height:1.65}
+.js-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.js-path-card{position:relative;min-width:0;min-height:240px;display:flex;flex-direction:column;padding:22px;border:1px solid #e8dfc4;border-radius:20px;color:inherit;background:#fff;box-shadow:0 8px 22px rgba(81,65,24,.045);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.js-path-card:hover{transform:translateY(-3px);border-color:#cfaa4e;box-shadow:0 14px 30px rgba(81,65,24,.1)}
+.js-path-card:focus-visible{outline:3px solid #b88a1a;outline-offset:3px}
+.js-path-number{color:#80600e;font-size:10px;font-weight:850;letter-spacing:.11em}
+.js-path-icon{position:absolute;top:18px;right:20px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #eddaa1;border-radius:14px;color:#72510a;background:linear-gradient(145deg,#fff7dc,#f4e4b6);font:850 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.js-path-card h3{margin:19px 55px 7px 0;color:#2d3340;font-size:22px;letter-spacing:-.035em}
+.js-path-card p{max-width:610px;margin:0;color:#626d7e;font-size:13px;line-height:1.6}
+.js-path-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.js-path-tags code{padding:4px 8px;border:1px solid #eee3c0;border-radius:999px;color:#72530c;background:#fffbf0;font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+.js-path-action{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:18px;color:#775507;font-size:13px;font-weight:800}
+.js-path-card-projects{border-color:#dfd7be;background:linear-gradient(145deg,#fff 15%,#fff9e8 100%)}
+.js-path-card-projects .js-path-icon{color:#2f3853;border-color:#d8dcef;background:linear-gradient(145deg,#f2f4ff,#e4e9fb)}
+.js-path-card-projects .js-path-action{color:#405279}
+
+/* Archive-based JavaScript lesson map. */
+.js-lessons-container{width:min(1180px,calc(100% - 48px))}
+.js-lessons-hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:clamp(24px,5vw,70px);padding:24px 0 27px;border-bottom:1px solid #e7e0cc}
+.js-lessons-hero h1{max-width:800px;margin:9px 0 12px;color:#282d39;font-size:clamp(34px,5vw,57px);line-height:1.06;letter-spacing:-.055em}
+.js-lessons-hero .v3-goal{max-width:760px;margin:0;color:#616c7e;font-size:16px;line-height:1.65}
+.js-lessons-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.js-lessons-summary{display:grid;justify-items:start;gap:8px;padding:20px;border:1px solid #ebdfb9;border-radius:20px;background:linear-gradient(145deg,#fffdf7,#fff5d9);box-shadow:0 10px 26px rgba(81,65,24,.06)}
+.js-lessons-summary-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#302508;background:#e7bb46;font:850 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.js-lessons-summary strong{color:#332a14;font-size:21px}
+.js-lessons-summary>span:not(.js-lessons-summary-mark){color:#715e2d;font-size:13px;font-weight:700}
+.js-lessons-summary small{color:#786c50;font-size:11px;line-height:1.45}
+.js-lessons-note,.js-lessons-practice{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border:1px solid #eadba8;border-left:4px solid #d5a62b;border-radius:13px;color:#615329;background:#fff9e6;font-size:13px;line-height:1.6}
+.js-lessons-note strong,.js-lessons-practice strong{flex:0 0 auto;color:#71520b}
+.js-lessons-catalog{padding:40px 0 45px}
+.js-lessons-heading{align-items:flex-end;margin-bottom:18px}
+.js-lessons-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:12px;align-items:end}
+.js-lessons-controls .home-search{max-width:none}
+.js-lessons-filter{display:grid;gap:5px;color:#667184;font-size:11px;font-weight:800}
+.js-lessons-filter select{width:100%;min-height:46px;padding:9px 13px;border:1px solid #e4d9b6;border-radius:13px;color:#343b49;background:#fffdf7;font:inherit;font-size:13px}
+.js-lessons-count{margin:13px 0 0;color:#718096;font-size:12px;font-weight:700}
+.js-lessons-unit{margin-top:32px;scroll-margin-top:90px}
+.js-lessons-unit-head{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.js-lessons-unit-number{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border:1px solid #e5d5a0;border-radius:14px;color:#72530c;background:#fff7dc;font-size:12px;font-weight:850}
+.js-lessons-unit-head h3{margin:0;color:#303644;font-size:20px;letter-spacing:-.025em}
+.js-lessons-unit-head p{margin:3px 0 0;color:#687487;font-size:12px;line-height:1.45}
+.js-lessons-unit-count{margin-left:auto;padding:6px 10px;border:1px solid #eee5cc;border-radius:999px;color:#786538;background:#fffdf8;font-size:11px;font-weight:750;white-space:nowrap}
+.js-lessons-practice{margin:0 0 13px;padding:11px 14px;font-size:12px}
+.js-lessons-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.js-lessons-card{min-width:0;display:flex;flex-direction:column;padding:18px;border:1px solid #e5dfcf;border-radius:17px;background:#fff;box-shadow:0 6px 18px rgba(36,45,62,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.js-lessons-card:hover{transform:translateY(-2px);border-color:#d9bd72;box-shadow:0 12px 25px rgba(69,57,26,.08)}
+.js-lessons-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.js-lessons-number{color:#897342;font-size:10px;font-weight:850;letter-spacing:.1em}
+.js-lessons-kind{padding:5px 9px;border:1px solid #ebddb3;border-radius:999px;color:#73580f;background:#fff8df;font-size:9px;font-weight:850;letter-spacing:.06em}
+.js-lessons-card h3{margin:12px 0 6px;color:#2d3442;font-size:17px;line-height:1.35;letter-spacing:-.02em}
+.js-lessons-card-summary{margin:0;color:#626e7f;font-size:12px;line-height:1.55}
+.js-lessons-explain{display:grid;gap:4px;margin-top:12px;padding:11px 12px;border-radius:11px;background:#f8f6ef;color:#566171;font-size:11px;line-height:1.55}
+.js-lessons-explain strong{color:#5e4a17;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.js-lessons-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.js-lessons-tags span{max-width:100%;padding:4px 7px;border:1px solid #eee7d3;border-radius:8px;color:#596374;background:#fffdf8;font:10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.js-lessons-origin{display:grid;gap:4px;margin-top:auto;padding-top:13px}
+.js-lessons-origin>span{color:#8991a0;font-size:9px;font-weight:850;letter-spacing:.09em}
+.js-lessons-origin code{color:#56637a;font:10px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.js-lessons-card-note{margin-top:11px;padding:9px 10px;border-left:3px solid #d4a126;border-radius:0 8px 8px 0;color:#65582f;background:#fff8e1;font-size:10px;line-height:1.5}
+.js-lessons-empty{padding:18px;border:1px dashed #d9c88e;border-radius:14px;color:#6d5c32;background:#fffaf0;text-align:center}
+.js-lessons-next{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:5px 0 32px;padding:22px;border:1px solid #e8dbb7;border-radius:19px;background:linear-gradient(135deg,#fffdf7,#fff6de)}
+.js-lessons-next h2{margin:6px 0;color:#332a14;font-size:21px}
+.js-lessons-next p{max-width:650px;margin:0;color:#6a624f;font-size:12px;line-height:1.5}
+
+/* Modern, consistent controls throughout the JavaScript section. */
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav{gap:8px}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a{min-height:42px;padding:0 13px;border:1px solid transparent;border-radius:999px;color:#536071;font-size:12px;font-weight:750;transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a:hover{transform:translateY(-1px);border-color:#e5d4a1;color:#624908;background:#fff9e8}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a[aria-current="page"]{border-color:#ddbd66;color:#654900;background:#fff5d7}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .theme-toggle{min-height:42px;padding:0 14px;border:1px solid #e3d7b5;border-radius:999px;color:#5e4a16;background:#fffdf7;font-size:12px;font-weight:750;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .theme-toggle:hover{transform:translateY(-1px);border-color:#c9a547;background:#fff7df;box-shadow:0 6px 14px rgba(80,61,15,.08)}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(a.v3-button,button.v3-button){min-height:46px;padding:0 19px;border:1px solid #c59519;border-radius:999px;color:#302506;background:linear-gradient(135deg,#f5d46e,#e4b638);box-shadow:0 5px 13px rgba(133,95,7,.16);font-size:13px;font-weight:850;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(a.v3-button,button.v3-button):hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 9px 20px rgba(133,95,7,.22)}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(a.v3-button,button.v3-button):active{transform:translateY(0)}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .home-secondary{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;border:1px solid #e7dbb8;border-radius:999px;color:#70570e;background:#fffdf7;font-size:12px;font-weight:750;text-decoration:none;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .home-secondary:hover{transform:translateY(-1px);border-color:#c9a547;background:#fff7df}
+:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(button,a,input,select):focus-visible{outline:3px solid #b88a1a;outline-offset:3px}
+.js-lesson-page .js-example-switcher button,.js-lesson-page .js-code-tabs button,.js-lesson-page .js-run-controls button,.js-lesson-page .js-editor-heading button{min-height:40px;border-radius:999px;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.js-lesson-page .js-example-switcher button:hover,.js-lesson-page .js-code-tabs button:hover,.js-lesson-page .js-run-controls button:hover,.js-lesson-page .js-editor-heading button:hover{transform:translateY(-1px);border-color:#c6a248;box-shadow:0 4px 10px rgba(60,49,23,.08)}
+.js-lesson-page .js-run-controls .js-run-button{min-height:42px;border-radius:999px;color:#302506;background:linear-gradient(135deg,#f5d46e,#e1b02d)}
+.js-lesson-page .js-code-tabs{gap:5px;padding:8px;border-bottom:1px solid #eee5cd}
+.js-lesson-page .js-code-tabs button{border:1px solid transparent;border-radius:999px!important}
+.js-lesson-page .js-editor-heading button{padding-inline:13px}
+.js-lesson-page .js-editor-host{height:min(52vh,560px);min-height:250px;max-height:560px;overflow:hidden;border-top:1px solid #eee8d8}
+.js-lesson-page .js-editor-host .cm-editor{height:100%;min-height:250px;max-height:560px;font-size:14px}
+.js-lesson-page .js-editor-host .cm-scroller{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.js-lesson-page .js-editor-host .cm-content{min-width:0}
+.js-lesson-page .js-editor-host .cm-line{overflow-wrap:anywhere}
+
+:root[data-theme="dark"] .js-paths{border-color:#3d3b30;background:linear-gradient(180deg,#171e2b,#1c202a)}
+:root[data-theme="dark"] .js-paths-heading h2,:root[data-theme="dark"] .js-lessons-heading h2{color:#f1e5bd}
+:root[data-theme="dark"] .js-paths-heading>p,:root[data-theme="dark"] .js-lessons-heading>p{color:#b1bdcf}
+:root[data-theme="dark"] .js-path-card{border-color:#494532;color:#e5e9f1;background:#1e2939;box-shadow:none}
+:root[data-theme="dark"] .js-path-card:hover{border-color:#9a7d34;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .js-path-number,:root[data-theme="dark"] .js-path-action{color:#f0d98c}
+:root[data-theme="dark"] .js-path-card h3{color:#f0f3f8}
+:root[data-theme="dark"] .js-path-card p{color:#bac5d5}
+:root[data-theme="dark"] .js-path-icon{border-color:#71613a;color:#f0d98c;background:#332e21}
+:root[data-theme="dark"] .js-path-tags code{border-color:#595035;color:#f0d98c;background:#302c22}
+:root[data-theme="dark"] .js-path-card-projects{background:linear-gradient(145deg,#1e2939,#262a31)}
+:root[data-theme="dark"] .js-path-card-projects .js-path-icon{border-color:#4e5a74;color:#d7e1ff;background:#27334a}
+:root[data-theme="dark"] .js-path-card-projects .js-path-action{color:#cbd8ff}
+:root[data-theme="dark"] .js-lessons-hero{border-color:#41475a}
+:root[data-theme="dark"] .js-lessons-hero h1,:root[data-theme="dark"] .js-lessons-unit-head h3,:root[data-theme="dark"] .js-lessons-card h3{color:#edf1f8}
+:root[data-theme="dark"] .js-lessons-hero .v3-goal,:root[data-theme="dark"] .js-lessons-unit-head p{color:#c3ccda}
+:root[data-theme="dark"] .js-lessons-summary{border-color:#54482b;background:linear-gradient(145deg,#1e2939,#302c21)}
+:root[data-theme="dark"] .js-lessons-summary-mark{color:#302307;background:#e0b338}
+:root[data-theme="dark"] .js-lessons-summary strong{color:#f2e3b3}
+:root[data-theme="dark"] .js-lessons-summary>span:not(.js-lessons-summary-mark),:root[data-theme="dark"] .js-lessons-summary small{color:#c6bd9e}
+:root[data-theme="dark"] .js-lessons-note,:root[data-theme="dark"] .js-lessons-practice{border-color:#67572d;border-left-color:#d4a126;color:#e0d5b3;background:#302d22}
+:root[data-theme="dark"] .js-lessons-note strong,:root[data-theme="dark"] .js-lessons-practice strong{color:#f0d98c}
+:root[data-theme="dark"] .js-lessons-filter select{border-color:#4d5669;color:#e8edf6;background:#202a3a}
+:root[data-theme="dark"] .js-lessons-count{color:#b1bdcf}
+:root[data-theme="dark"] .js-lessons-unit-number,:root[data-theme="dark"] .js-lessons-unit-count{border-color:#51482f;color:#f0d98c;background:#2a2b2a}
+:root[data-theme="dark"] .js-lessons-card{border-color:#414d63;background:#1c2636;box-shadow:none}
+:root[data-theme="dark"] .js-lessons-card:hover{border-color:#927634;box-shadow:0 12px 24px rgba(0,0,0,.2)}
+:root[data-theme="dark"] .js-lessons-number,:root[data-theme="dark"] .js-lessons-origin>span{color:#c9bd9a}
+:root[data-theme="dark"] .js-lessons-kind{border-color:#65552d;color:#f0d98c;background:#332e21}
+:root[data-theme="dark"] .js-lessons-card-summary{color:#c0cada}
+:root[data-theme="dark"] .js-lessons-explain{color:#c3ccda;background:#273244}
+:root[data-theme="dark"] .js-lessons-explain strong{color:#f0d98c}
+:root[data-theme="dark"] .js-lessons-tags span{border-color:#455168;color:#d4dced;background:#202a3a}
+:root[data-theme="dark"] .js-lessons-origin code{color:#c5d0e0}
+:root[data-theme="dark"] .js-lessons-card-note{border-left-color:#d4a126;color:#e2d7b5;background:#302d22}
+:root[data-theme="dark"] .js-lessons-next{border-color:#51482f;background:linear-gradient(135deg,#1d2635,#2c2b22)}
+:root[data-theme="dark"] .js-lessons-next h2{color:#f1e5bd}
+:root[data-theme="dark"] .js-lessons-next p{color:#c6c0ad}
+:root[data-theme="dark"] :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a{color:#d0d8e6}
+:root[data-theme="dark"] :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a:hover,:root[data-theme="dark"] :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a[aria-current="page"]{border-color:#76622d;color:#f0d98c;background:#302c21}
+:root[data-theme="dark"] :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .theme-toggle,:root[data-theme="dark"] :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .home-secondary{border-color:#56513f;color:#f0d98c;background:#252b36}
+:root[data-theme="dark"] .js-lesson-page .js-editor-host{border-color:#414d63}
+:root[data-theme="dark"] .js-lesson-page .js-code-tabs{border-color:#414d63}
+
+@media(max-width:960px){.js-lessons-hero{grid-template-columns:minmax(0,1fr) 180px}}
+@media(max-width:720px){.js-paths-heading,.js-lessons-heading{align-items:flex-start;flex-direction:column;gap:9px}.js-lessons-hero{grid-template-columns:minmax(0,1fr)}.js-lessons-summary{grid-template-columns:auto 1fr 1fr;align-items:center;gap:8px 11px;padding:13px 15px}.js-lessons-summary-mark{grid-row:span 2}.js-lessons-summary small{grid-column:2/-1}.js-lessons-note,.js-lessons-practice{flex-direction:column;gap:4px}.js-lessons-controls{grid-template-columns:minmax(0,1fr) minmax(0,220px)}}
+@media(max-width:620px){.js-paths{padding:34px 0}.js-path-grid,.js-lessons-grid{grid-template-columns:minmax(0,1fr)}.js-path-card{min-height:220px;padding:18px}.js-path-card h3{font-size:20px}.js-lessons-container{width:calc(100% - 32px)}.js-lessons-hero h1{font-size:clamp(32px,9vw,43px)}.js-lessons-hero .v3-goal{font-size:14px}.js-lessons-catalog{padding:30px 0}.js-lessons-controls{grid-template-columns:minmax(0,1fr)}.js-lessons-unit{margin-top:25px}.js-lessons-unit-head{align-items:flex-start}.js-lessons-unit-count{font-size:10px}.js-lessons-card{padding:16px}.js-lessons-next{align-items:stretch;flex-direction:column;padding:18px}.js-lessons-next .v3-button{width:100%}.js-lesson-page .js-editor-host{height:44vh;min-height:220px;max-height:460px}.js-lesson-page .js-editor-host .cm-editor{min-height:220px;max-height:460px}.js-course-home .v3-header-nav>a[href="../index.html"],.js-lesson-page .v3-header-nav>a[href="../index.html"],.js-reference-page .v3-header-nav>a[href="../index.html"],.js-lessons-page .v3-header-nav>a[href="../index.html"]{display:none}.js-course-home .v3-header-nav>a[href="reference.html"],.js-lesson-page .v3-header-nav>a[href="reference.html"],.js-reference-page .v3-header-nav>a[href="../index.html"],.js-lessons-page .v3-header-nav>a[href="reference.html"]{display:none}.js-course-home .v3-header-nav{gap:4px}.js-course-home .v3-header-nav .theme-toggle,:is(.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav .theme-toggle{width:42px;padding:0;overflow:hidden}.js-course-home .v3-header-nav .theme-toggle [data-theme-label],:is(.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav .theme-toggle [data-theme-label]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(max-width:420px){.js-lessons-summary{grid-template-columns:auto 1fr}.js-lessons-summary small{grid-column:2}.js-lessons-unit-count{display:none}}
+@media(prefers-reduced-motion:reduce){.js-path-card,.js-lessons-card,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .theme-toggle,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(a.v3-button,button.v3-button){transition:none}.js-path-card:hover,.js-lessons-card:hover{transform:none}}

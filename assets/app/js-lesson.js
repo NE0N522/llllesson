@@ -20,8 +20,8 @@
     const safeCss = String(css || '').replace(/<\/style/gi, '<\\/style');
     const starter = '*,*::before,*::after{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26334a;background:#fff}body{min-height:100vh;margin:0;padding:20px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26334a;background:#fff}button,input,select,textarea{font:inherit}img{max-width:100%;height:auto}';
     const safeToken = escapeScriptJson(token);
-    const bootstrap = `(function(){const token=${safeToken};const describe=(value)=>{if(value instanceof Error)return value.name+": "+value.message;if(typeof value==="string")return value;if(value===undefined)return "undefined";if(typeof value==="function")return "[Function "+(value.name||"anonymous")+"]";try{const json=JSON.stringify(value);return json===undefined?String(value):json}catch{return String(value)}};const send=(kind,args)=>{parent.postMessage({channel:"js-course-console",token,kind,text:Array.from(args).map(describe).join(" ")},"*")};for(const kind of ["log","info","warn","error","debug"]){console[kind]=(...args)=>send(kind,args)}window.addEventListener("error",(event)=>send("error",[event.message||"Ошибка JavaScript"]));window.addEventListener("unhandledrejection",(event)=>send("error",[event.reason]));const nativeInterval=window.setInterval;const nativeClear=window.clearInterval;const timers=[];window.setInterval=(...args)=>{const timer=nativeInterval(...args);timers.push(timer);return timer};nativeSetTimeout(()=>{timers.forEach(nativeClear)},4000);function nativeSetTimeout(fn,delay,...args){return window.setTimeout(fn,delay,...args)}})();`;
-    const execution = `try{(0,eval)(${escapeScriptJson(String(js || ''))})}catch(error){console.error(error)}`;
+    const bootstrap = `(function(){const token=${safeToken};const describe=(value)=>{if(value instanceof Error)return value.name+": "+value.message;if(typeof value==="string")return value;if(value===undefined)return "undefined";if(typeof value==="function")return "[Function "+(value.name||"anonymous")+"]";try{const json=JSON.stringify(value);return json===undefined?String(value):json}catch{return String(value)}};const send=(kind,args)=>{parent.postMessage({channel:"js-course-console",token,kind,text:Array.from(args).map(describe).join(" ")},"*")};for(const kind of ["log","info","warn","error","debug"]){console[kind]=(...args)=>send(kind,args)}window.addEventListener("error",(event)=>send("error",[event.message||"Ошибка JavaScript"]));window.addEventListener("unhandledrejection",(event)=>send("error",[event.reason]));const nativeInterval=window.setInterval;const nativeClear=window.clearInterval;window.setInterval=(...args)=>{const timer=nativeInterval(...args);window.setTimeout(()=>nativeClear(timer),60000);return timer}})();`;
+    const execution = `try{(0,eval)(${escapeScriptJson(String(js || ''))})}catch(error){console.error(error)}finally{parent.postMessage({channel:"js-course-console",token:${safeToken},kind:"done"},"*")}`;
     const body = html || '<main><p>Запусти код и посмотри результат в консоли.</p></main>';
     return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${policy}"><style>${starter}\n${safeCss}</style></head><body>${body}<script>${bootstrap}<\/script><script>${execution}<\/script></body></html>`;
   };
@@ -50,7 +50,7 @@
       if (mode === 'terminal') return `<section class="js-example js-terminal-example" data-js-example="${key}" data-js-mode="terminal"${exampleIndex ? ' hidden' : ''}><header class="js-example-head"><div><h3>${esc(example.title)}</h3><p class="js-example-note">${esc(example.note)}</p></div><span class="js-example-mode">Командная строка</span></header><pre><code>${esc(example.terminal)}</code></pre><p>Команды показаны как последовательность действий. Их выполняют в терминале из папки проекта.</p></section>`;
       const languages = ['html', 'css', 'js'].filter((language) => language === 'js' || String(example[language] || '').trim());
       const tabs = languages.map((language, tabIndex) => `<button type="button" role="tab" id="js-${key}-tab-${language}" aria-controls="js-${key}-panel-${language}" aria-selected="${tabIndex === 0}" data-js-tab="${language}">${language === 'js' ? 'JavaScript' : language.toUpperCase()}</button>`).join('');
-      const panelsMarkup = languages.map((language, tabIndex) => `<section class="js-code-panel-inner" role="tabpanel" id="js-${key}-panel-${language}" aria-labelledby="js-${key}-tab-${language}" data-js-panel="${language}"${tabIndex ? ' hidden' : ''}><div class="js-editor-heading"><strong>${language === 'js' ? 'JavaScript' : language.toUpperCase()} · ${language === 'js' ? 'script.js' : language === 'html' ? 'index.html' : 'style.css'}</strong><button type="button" data-js-copy="${language}">Копировать</button></div><div class="js-editor-host" data-editor-host="${language}" aria-label="Редактор ${language}"><span class="playground-skeleton" aria-hidden="true"></span></div></section>`).join('');
+      const panelsMarkup = languages.map((language, tabIndex) => `<section class="js-code-panel-inner" role="tabpanel" id="js-${key}-panel-${language}" aria-labelledby="js-${key}-tab-${language}" data-js-panel="${language}"${tabIndex ? ' hidden' : ''}><div class="js-editor-heading"><strong>${language === 'js' ? 'JavaScript' : language.toUpperCase()} · ${language === 'js' ? 'script.js' : language === 'html' ? 'index.html' : 'style.css'}</strong><button type="button" data-js-copy="${language}">Копировать</button></div><div class="js-editor-host" data-editor-host="${language}" aria-label="Редактор ${language}"></div></section>`).join('');
       return `<section class="js-example" data-js-example="${key}" data-js-mode="${mode}"${exampleIndex ? ' hidden' : ''}><header class="js-example-head"><div><h3>${esc(example.title)}</h3><p class="js-example-note">${esc(example.note)}</p></div><span class="js-example-mode">${mode === 'browser' ? 'Страница + консоль' : 'Консоль'}</span></header><div class="js-mobile-switcher" role="group" aria-label="Показать код или результат"><button type="button" data-js-mobile="code" aria-pressed="true">Код</button><button type="button" data-js-mobile="result" aria-pressed="false">${mode === 'browser' ? 'Результат' : 'Консоль'}</button></div><div class="js-code-output" data-js-mobile-view="code"><section class="js-code-panel"><div class="js-code-tabs" role="tablist" aria-label="Файлы примера">${tabs}</div>${panelsMarkup}<div class="js-run-controls"><button class="js-run-button" type="button" data-js-run>Запустить ▶</button><button type="button" data-js-reset>Вернуть пример</button><button type="button" data-js-clear>Очистить консоль</button>${mode === 'browser' ? '<button type="button" data-js-fullscreen>Предпросмотр во весь экран</button>' : ''}<span class="js-run-status" aria-live="polite"></span></div></section><section class="js-output-panel" aria-label="Результат JavaScript"><header class="js-output-heading"><span>${mode === 'browser' ? 'Предпросмотр страницы' : 'Консоль JavaScript'}</span><span class="js-output-label">${mode === 'browser' ? 'изолированная страница' : 'вывод программы'}</span></header><div class="js-preview-stage"${mode === 'console' ? ' hidden' : ''}><iframe class="js-browser-frame" title="Предпросмотр: ${esc(example.title)}" sandbox="allow-scripts" referrerpolicy="no-referrer" data-js-frame></iframe></div><iframe class="js-console-runner" title="Изолированный запуск кода" sandbox="allow-scripts" referrerpolicy="no-referrer" data-js-frame-runner${mode === 'console' ? '' : ' hidden'}></iframe><div class="js-console-log" role="log" aria-live="polite" data-js-console><span class="js-console-placeholder">Нажми «Запустить», чтобы увидеть результат.</span></div></section></div></section>`;
     }).join('');
     return `<section class="v3-step js-step" id="js-step-${stepIndex + 1}"><div class="v3-step-number">Шаг ${String(stepIndex + 1).padStart(2, '0')}</div><h2 tabindex="-1">${esc(item.title)}</h2><div class="v3-step-copy"><p><strong>${esc(item.key)}</strong></p>${item.paragraphs.map((text) => `<p>${esc(text)}</p>`).join('')}</div>${item.teacher ? `<aside class="js-teacher-note"><strong>Подсказка учителю</strong>${esc(item.teacher)}</aside>` : ''}${item.checks?.length ? `<details class="js-check-details"><summary>Проверь, что понял</summary><ul>${formatList(item.checks)}</ul></details>` : ''}<section class="js-step-examples" aria-label="Примеры к шагу"><div class="js-example-switcher" role="group" aria-label="Переключить пример">${buttons}</div>${panels}</section></section>`;
@@ -61,7 +61,6 @@
   if (window.matchMedia('(min-width: 960px)').matches) root.querySelector('[data-contents]')?.setAttribute('open', '');
 
   const exampleMap = new Map();
-  const timers = new WeakMap();
   let runToken = '';
   lesson.steps.forEach((item, stepIndex) => item.examples.forEach((example, exampleIndex) => exampleMap.set(`${stepIndex}-${exampleIndex}`, example)));
   const setStatus = (exampleCard, message) => { const status = exampleCard.querySelector('.js-run-status'); if (status) status.textContent = message; };
@@ -78,6 +77,7 @@
     if (!activeFrame || event.source !== activeFrame.contentWindow) return;
     const message = event.data;
     if (!message || message.channel !== 'js-course-console' || message.token !== runToken) return;
+    if (message.kind === 'done') return;
     document.querySelectorAll('[data-js-console]').forEach((box) => {
       if (box.dataset.runToken === runToken) appendConsole(box, message.kind, message.text);
     });
@@ -97,9 +97,11 @@
       const editorHosts = [...card.querySelectorAll('[data-editor-host]')];
       editorHosts.forEach((host) => {
         const language = host.dataset.editorHost;
+        host.replaceChildren();
         card._editors[language] = api.createEditor(host, {
           value: example[language] || '',
           language: language === 'js' ? 'javascript' : language,
+          lineWrapping: true,
           fontSize,
           ariaLabel: `${language === 'js' ? 'JavaScript' : language.toUpperCase()} · ${example.title}`,
           onStatus: (message) => setStatus(card, message),
@@ -117,21 +119,13 @@
     const consoleBox = card.querySelector('[data-js-console]');
     const frame = card.dataset.jsMode === 'browser' ? card.querySelector('[data-js-frame]') : card.querySelector('[data-js-frame-runner]');
     if (!frame || !consoleBox) return;
-    const oldTimer = timers.get(frame);
-    if (oldTimer) clearTimeout(oldTimer);
     consoleBox.replaceChildren();
     runToken = `${lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     activeFrame = frame;
     consoleBox.dataset.runToken = runToken;
     frame.dataset.jsRunner = 'true';
     frame.srcdoc = makeDocument(readSource(card, example, 'html'), readSource(card, example, 'css'), readSource(card, example, 'js'), runToken);
-    setStatus(card, 'Код запущен. Таймеры автоматически остановятся через 4 секунды.');
-    timers.set(frame, setTimeout(() => {
-      if (consoleBox.dataset.runToken !== runToken) return;
-      appendConsole(consoleBox, 'warn', 'Время выполнения примера ограничено. Повторяющийся таймер остановлен.');
-      setStatus(card, 'Запуск завершён. Можно изменить код и запустить снова.');
-      frame.srcdoc = '<!doctype html><html><body></body></html>';
-    }, 4200));
+    setStatus(card, 'Пример запущен. Результат останется на экране.');
     if (card.dataset.jsMode === 'browser') {
       const stage = card.querySelector('.js-preview-stage');
       stage?.addEventListener('fullscreenchange', () => {
