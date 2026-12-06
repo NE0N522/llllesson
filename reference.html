@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="course-base" content="./">
+  <meta name="description" content="Поисковый справочник HTML-тегов, атрибутов, CSS-свойств и понятий из курса.">
+  <title>Справочник HTML и CSS — Код по полочкам</title>
+  <script src="assets/app/theme.js"></script>
+  <link rel="stylesheet" href="assets/app/lesson-v3.css">
+  <link rel="stylesheet" href="assets/app/reference-v3.css">
+  <link rel="stylesheet" href="assets/app/theme-v3.css">
+  <script src="assets/course.js" defer></script>
+  <script src="assets/app/reference.js" defer></script>
+  <link rel="stylesheet" href="assets/app/design-tokens.css?v=course-design-20261114-flex-pilot-a11y">
+</head>
+<body>
+  <a class="v3-skip-link" href="#reference-list">Перейти к справочным заметкам</a>
+  <header class="v3-header"><div class="v3-header-inner"><a class="v3-brand" href="index.html" aria-label="Код по полочкам — главная"><span class="v3-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>код по полочкам</span></a><nav class="v3-header-nav" aria-label="Основная навигация"><a href="index.html#lessons">Программа</a><a class="v3-reference" href="reference.html" aria-current="page">Справочник</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button></nav></div></header>
+  <main class="v3-main"><div class="v3-container reference-v3">
+    <nav class="v3-breadcrumbs"><a href="index.html">Главная</a><span>/</span><span>Справочник</span></nav>
+    <header class="v3-hero"><span class="v3-block-label">ЗАМЕТКИ К КУРСУ</span><h1>Справочник HTML и CSS</h1><p class="v3-goal">Короткие объяснения тегов, атрибутов, CSS-свойств и понятий. Ищи нужное или сортируй записи по тому, как часто тема встречается в программе.</p></header>
+    <aside class="reference-explainer"><strong>Как читать частоту</strong><span>Число показывает, в скольких разных уроках используется тема. Один тег, повторённый много раз в одном уроке, считается один раз. Ссылки ведут к подходящему шагу.</span></aside>
+    <section class="reference-controls" aria-label="Поиск и фильтры">
+      <label class="reference-search"><span class="sr-only">Поиск по справочнику</span><input type="search" placeholder="Например: img, margin, Flexbox…" data-reference-search></label>
+      <label><span>Тип</span><select data-reference-category><option value="all">Все типы</option><option value="tag">HTML-теги</option><option value="attribute">HTML-атрибуты</option><option value="property">CSS-свойства</option><option value="selector">Селекторы и состояния</option><option value="concept">Понятия и инструменты</option></select></label>
+      <label><span>Частота</span><select data-reference-frequency><option value="all">Любая</option><option value="frequent">Часто · 8+ уроков</option><option value="several">Несколько · 3–7</option><option value="occasional">Иногда · 1–2</option></select></label>
+      <label><span>Порядок</span><select data-reference-sort><option value="desc">Частые сначала</option><option value="asc">Редкие сначала</option><option value="alpha">По алфавиту</option></select></label>
+    </section>
+    <p class="reference-result-count" data-reference-count aria-live="polite"></p>
+    <div class="reference-grid" id="reference-list" data-reference-list></div>
+    <p class="reference-empty" data-reference-empty hidden>Ничего не найдено. Измени запрос или фильтр.</p>
+  </div></main>
+  <footer class="v3-footer"><div class="v3-container v3-footer-inner"><span>Справочник к курсу HTML и CSS</span><a href="index.html#lessons">К программе курса ↑</a></div></footer>
+</body>
+</html>
