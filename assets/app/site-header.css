@@ -53,6 +53,9 @@
   transition: color .16s ease, border-color .16s ease;
 }
 
+.v3-header .site-nav-short,
+.v3-header .site-nav-compact { display: none; }
+
 .v3-header .v3-header-nav > .site-nav-link:hover {
   color: var(--v3-blue-dark) !important;
   border-bottom-color: var(--v3-line) !important;
@@ -157,22 +160,35 @@
 @media (max-width: 620px) {
   .v3-header-inner { padding-top: 7px; }
   .v3-header .v3-header-nav {
-    display: grid !important;
-    grid-template-columns: repeat(3, max-content);
+    display: flex !important;
     justify-content: flex-start !important;
-    gap: 0 16px !important;
-    margin-top: 5px;
-    padding: 2px 2px 5px;
-    overflow: visible;
+    flex-wrap: nowrap !important;
+    gap: 0 8px !important;
+    margin-top: 3px;
+    padding: 0 2px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: var(--v3-line) transparent;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
-  .v3-header .v3-header-nav > .site-nav-link { min-height: 42px; font-size: 12px !important; }
+  .v3-header .v3-header-nav::-webkit-scrollbar { height: 3px; }
+  .v3-header .v3-header-nav::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--v3-line); }
+  .v3-header .v3-header-nav > .site-nav-link { min-height: 44px; padding-inline: 3px !important; font-size: 12px !important; }
+  .v3-header .site-nav-full { display: none; }
+  .v3-header .site-nav-short { display: inline; }
   .v3-header .v3-header-inner > .theme-toggle { min-height: 42px; }
-  html { scroll-padding-top: 160px; }
+  html { scroll-padding-top: 145px; }
 }
 
 @media (max-width: 380px) {
   .v3-header .v3-brand { gap: 7px; font-size: 13px; }
   .v3-header .v3-brand-mark { width: 30px; height: 30px; }
+  .v3-header .v3-header-nav { gap: 0 8px !important; }
+  .v3-header .v3-header-nav > .site-nav-link { padding-inline: 2px !important; }
+  .v3-header .site-nav-short { display: none; }
+  .v3-header .site-nav-compact { display: inline; }
   .v3-header .v3-header-inner > .theme-toggle { width: 44px; padding: 0; }
   .v3-header .v3-header-inner > .theme-toggle [data-theme-label] {
     position: absolute;

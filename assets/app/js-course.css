@@ -367,9 +367,28 @@ body.js-course-home,body.js-lesson-page,body.js-reference-page{--js-accent:#d6a3
 
 @media(max-width:960px){.js-lessons-hero{grid-template-columns:minmax(0,1fr) 180px}}
 @media(max-width:720px){.js-paths-heading,.js-lessons-heading{align-items:flex-start;flex-direction:column;gap:9px}.js-lessons-hero{grid-template-columns:minmax(0,1fr)}.js-lessons-summary{grid-template-columns:auto 1fr 1fr;align-items:center;gap:8px 11px;padding:13px 15px}.js-lessons-summary-mark{grid-row:span 2}.js-lessons-summary small{grid-column:2/-1}.js-lessons-note,.js-lessons-practice{flex-direction:column;gap:4px}.js-lessons-controls{grid-template-columns:minmax(0,1fr) minmax(0,220px)}}
-@media(max-width:620px){.js-paths{padding:34px 0}.js-path-grid,.js-lessons-grid{grid-template-columns:minmax(0,1fr)}.js-path-card{min-height:220px;padding:18px}.js-path-card h3{font-size:20px}.js-lessons-container{width:calc(100% - 32px)}.js-lessons-hero h1{font-size:clamp(32px,9vw,43px)}.js-lessons-hero .v3-goal{font-size:14px}.js-lessons-catalog{padding:30px 0}.js-lessons-controls{grid-template-columns:minmax(0,1fr)}.js-lessons-unit{margin-top:25px}.js-lessons-unit-head{align-items:flex-start}.js-lessons-unit-count{font-size:10px}.js-lessons-card{padding:16px}.js-lessons-next{align-items:stretch;flex-direction:column;padding:18px}.js-lessons-next .v3-button{width:100%}.js-lesson-page .js-editor-host{height:44vh;min-height:220px;max-height:460px}.js-lesson-page .js-editor-host .cm-editor{min-height:220px;max-height:460px}.js-course-home .v3-header-nav>a[href="../index.html"],.js-lesson-page .v3-header-nav>a[href="../index.html"],.js-reference-page .v3-header-nav>a[href="../index.html"],.js-lessons-page .v3-header-nav>a[href="../index.html"]{display:none}.js-course-home .v3-header-nav>a[href="reference.html"],.js-lesson-page .v3-header-nav>a[href="reference.html"],.js-reference-page .v3-header-nav>a[href="../index.html"],.js-lessons-page .v3-header-nav>a[href="reference.html"]{display:none}.js-course-home .v3-header-nav{gap:4px}.js-course-home .v3-header-nav .theme-toggle,:is(.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav .theme-toggle{width:42px;padding:0;overflow:hidden}.js-course-home .v3-header-nav .theme-toggle [data-theme-label],:is(.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav .theme-toggle [data-theme-label]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(max-width:620px){.js-paths{padding:34px 0}.js-path-grid,.js-lessons-grid{grid-template-columns:minmax(0,1fr)}.js-path-card{min-height:220px;padding:18px}.js-path-card h3{font-size:20px}.js-lessons-container{width:calc(100% - 32px)}.js-lessons-hero h1{font-size:clamp(32px,9vw,43px)}.js-lessons-hero .v3-goal{font-size:14px}.js-lessons-catalog{padding:30px 0}.js-lessons-controls{grid-template-columns:minmax(0,1fr)}.js-lessons-unit{margin-top:25px}.js-lessons-unit-head{align-items:flex-start}.js-lessons-unit-count{font-size:10px}.js-lessons-card{padding:16px}.js-lessons-next{align-items:stretch;flex-direction:column;padding:18px}.js-lessons-next .v3-button{width:100%}.js-lesson-page .js-editor-host{height:44vh;min-height:220px;max-height:460px}.js-lesson-page .js-editor-host .cm-editor{min-height:220px;max-height:460px}.js-course-home .v3-header-nav{gap:4px}}
 @media(max-width:420px){.js-lessons-summary{grid-template-columns:auto 1fr}.js-lessons-summary small{grid-column:2}.js-lessons-unit-count{display:none}}
 @media(prefers-reduced-motion:reduce){.js-path-card,.js-lessons-card,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .v3-header-nav>a,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) .theme-toggle,:is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(a.v3-button,button.v3-button){transition:none}.js-path-card:hover,.js-lessons-card:hover{transform:none}}
+
+/* Keep lesson cards and editors sized around the code they contain. */
+.js-course-home .js-course-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.js-course-home .js-course-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,560px);justify-self:center}
+.js-course-controls{align-items:flex-end}
+.home-hero-actions .v3-button>span{margin-inline-start:8px}
+.js-example-switcher button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.js-example-switcher button strong,.js-example-switcher button span{display:block}
+.js-example-switcher button span{font-size:10px;line-height:1.3;font-weight:650}
+.js-lesson-page .js-editor-host{height:var(--js-editor-height,128px);min-height:var(--js-editor-height,128px);max-height:none;overflow:hidden;border-top:0}
+.js-lesson-page .js-editor-host .cm-editor{height:100%;min-height:0;max-height:none}
+.js-lesson-page .js-teacher-note summary{cursor:pointer}
+.js-lesson-page .js-teacher-note p{margin:7px 0 0}
+.js-lesson-source{margin-top:12px;color:var(--v3-muted);font-size:12px}
+.js-lesson-source summary{cursor:pointer;font-weight:700}
+.js-lesson-source p{margin:6px 0 0;overflow-wrap:anywhere}
+.js-lesson-page .js-run-controls{border-top-color:transparent}
+@media(max-width:960px){.js-course-home .js-course-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.js-course-home .js-course-cards{grid-template-columns:minmax(0,1fr)}.js-course-home .js-course-card:last-child:nth-child(odd){grid-column:1;width:min(100%,560px)}.js-course-controls{align-items:stretch}.js-lesson-page .js-editor-host{height:var(--js-editor-height,160px);min-height:var(--js-editor-height,160px)}.js-lesson-page .js-editor-host .cm-editor{min-height:0}}
 
 /* The archive-based Lessons route uses the same scan-friendly cards as HTML/CSS. */
 .js-lessons-page .home-block{margin-top:34px}

@@ -4,6 +4,12 @@
   if (!data || !root) return;
   const progressKey = 'js-course-complete-v1';
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+  const countWithWord = (count, one, few, many) => {
+    const value = Math.abs(Number(count)) % 100;
+    const last = value % 10;
+    const word = value > 10 && value < 20 ? many : last === 1 ? one : last >= 2 && last <= 4 ? few : many;
+    return `${count} ${word}`;
+  };
   const getDone = () => {
     try {
       const values = JSON.parse(localStorage.getItem(progressKey) || '[]');
@@ -17,7 +23,7 @@
     const kind = item.id === 15 ? 'Практика Git' : item.id === 16 ? 'Повторение HTML/CSS' : 'JavaScript';
     return `<a class="js-course-card" href="lesson.html?lesson=${item.id}">
       <span class="js-course-card-head"><span class="js-course-card-number">Урок ${String(item.id).padStart(2, '0')} · ${kind}</span><span class="js-course-card-status${completed ? ' done' : ''}">${completed ? 'Пройден' : 'Открыть'}</span></span>
-      <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.summary)}</p><span class="js-course-tags" aria-label="Темы урока">${tagList}</span><span class="js-course-card-foot"><span>${item.steps.length} шага · ${item.steps.reduce((n, s) => n + s.examples.length, 0)} примера</span><span aria-hidden="true">→</span></span>
+      <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.summary)}</p><span class="js-course-tags" aria-label="Темы урока">${tagList}</span><span class="js-course-card-foot"><span>${countWithWord(item.steps.length, 'шаг', 'шага', 'шагов')} · ${countWithWord(item.steps.reduce((n, s) => n + s.examples.length, 0), 'пример', 'примера', 'примеров')}</span><span aria-hidden="true">→</span></span>
     </a>`;
   };
   const render = () => {
@@ -57,6 +63,16 @@
     updateProgress();
     render();
   });
+  const refreshProgress = () => {
+    done.clear();
+    getDone().forEach((id) => done.add(id));
+    updateProgress();
+    render();
+  };
+  window.addEventListener('storage', (event) => {
+    if (event.key === progressKey || event.key === null) refreshProgress();
+  });
+  window.addEventListener('pageshow', refreshProgress);
   render();
   updateProgress();
 })();

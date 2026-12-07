@@ -4,7 +4,7 @@
   const lesson = (id, title, module, summary, topics, goal, steps, checks = []) => ({ id, title, module, summary, topics, goal, steps, checks });
 
   const modules = [
-    { id: 'prep', title: 'Подготовка и инструменты', description: 'Git, GitHub и повторение вёрстки из исходной программы.', lessons: [15, 16] },
+    { id: 'prep', title: 'Подготовка и инструменты', description: 'Git, GitHub и повторение HTML/CSS перед основным курсом.', lessons: [15, 16] },
     { id: 'first-code', title: 'Первый код и типы данных', description: 'Как подключить JavaScript, хранить значения и выполнять вычисления.', lessons: [17, 18, 19, 20] },
     { id: 'conditions', title: 'Условия и выбор', description: 'Как программа принимает решения и выбирает один из вариантов.', lessons: [21, 22, 23, 24] },
     { id: 'loops', title: 'Циклы и алгоритмы', description: 'Как повторять действия и пошагово решать задачи.', lessons: [25, 26, 27, 28] },
