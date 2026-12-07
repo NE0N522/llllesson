@@ -18,10 +18,23 @@
   <script src="assets/app/progress.js" defer></script>
   <script src="assets/app/lesson-view.js" defer></script>
   <link rel="stylesheet" href="assets/app/design-tokens.css?v=flat-controls-20261206">
+  <link rel="stylesheet" href="assets/app/site-header.css?v=site-nav-20261207">
 </head>
 <body>
   <a class="v3-skip-link" href="#lesson-root">Перейти к уроку</a>
-  <header class="v3-header"><div class="v3-header-inner"><a class="v3-brand" href="index.html" aria-label="Код по полочкам — главная"><span class="v3-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>код по полочкам</span></a><nav class="v3-header-nav" aria-label="Основная навигация"><a href="index.html#lessons">К программе</a><a class="v3-reference" href="reference.html">Справочник</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button></nav></div></header>
+  <header class="v3-header">
+  <div class="v3-header-inner">
+    <a class="v3-brand" href="index.html" aria-label="Код по полочкам — главная"><span class="v3-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>код по полочкам</span></a>
+    <nav class="v3-header-nav" aria-label="Основная навигация">
+      <a class="site-nav-link" href="index.html" aria-current="page">HTML/CSS</a>
+      <a class="site-nav-link" href="reference.html">Справочник</a>
+      <a class="site-nav-link" href="js/index.html">JavaScript</a>
+      <a class="site-nav-link" href="js/lessons.html">Lessons</a>
+      <a class="site-nav-link" href="js/reference.html">Справочник JS</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button>
+  </div>
+</header>
   <main id="lesson-root" class="v3-main" aria-live="polite"></main>
   <footer class="v3-footer"><div class="v3-container v3-footer-inner"><span>Код по полочкам · уроки HTML и CSS</span><a href="index.html#lessons">К программе курса ↑</a></div></footer>
 </body>

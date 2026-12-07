@@ -17,13 +17,23 @@
   <script src="assets/app/home.js" defer></script>
   <link rel="stylesheet" href="assets/app/design-tokens.css?v=flat-controls-20261206">
   <link rel="stylesheet" href="assets/app/js-course.css?v=flat-controls-20261206">
+  <link rel="stylesheet" href="assets/app/site-header.css?v=site-nav-20261207">
 </head>
 <body>
   <a class="v3-skip-link" href="#lessons">Перейти к программе</a>
-  <header class="v3-header"><div class="v3-header-inner">
+  <header class="v3-header">
+  <div class="v3-header-inner">
     <a class="v3-brand" href="index.html" aria-label="Код по полочкам — главная"><span class="v3-brand-mark" aria-hidden="true">&lt;/&gt;</span><span>код по полочкам</span></a>
-    <nav class="v3-header-nav" aria-label="Основная навигация"><a href="#lessons">Программа</a><a class="v3-reference" href="reference.html">Справочник</a><a class="v3-reference js-entry-link" href="js/index.html" aria-label="Перейти к урокам JavaScript">JS</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button></nav>
-  </div></header>
+    <nav class="v3-header-nav" aria-label="Основная навигация">
+      <a class="site-nav-link" href="index.html" aria-current="page">HTML/CSS</a>
+      <a class="site-nav-link" href="reference.html">Справочник</a>
+      <a class="site-nav-link" href="js/index.html">JavaScript</a>
+      <a class="site-nav-link" href="js/lessons.html">Lessons</a>
+      <a class="site-nav-link" href="js/reference.html">Справочник JS</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на тёмную тему" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true"></span><span data-theme-label>Тёмная тема</span></button>
+  </div>
+</header>
   <main>
     <section class="home-hero"><div class="home-wrap home-hero-grid">
       <div><span class="v3-block-label">HTML &amp; CSS · С НУЛЯ</span><h1>Понятный путь от первой страницы до готового сайта</h1><p>Разбирай код небольшими шагами, пробуй изменения сразу в браузере и собирай проекты, которыми можно поделиться.</p><div class="home-hero-actions"><a class="v3-button" href="lesson-view.html?lesson=1">Начать обучение <span aria-hidden="true">→</span></a><a class="home-secondary" href="#lessons">Посмотреть программу</a></div><div class="home-stats"><span><strong data-course-lessons>12</strong> уроков</span><span><strong data-course-blocks>3</strong> учебных блока</span><span><strong>HTML + CSS</strong> практика в браузере</span></div></div>
