@@ -408,6 +408,36 @@ body.js-course-home,body.js-lesson-page,body.js-reference-page{--js-accent:#d6a3
 .js-project-lesson-page .js-lesson-source strong{color:var(--v3-ink)}
 :root[data-theme="dark"] .js-project-lesson-page .js-lesson-source strong{color:var(--v3-ink)}
 
+/* Source-PDF sections make the lesson outline explicit without merging topics into one wall of text. */
+.js-lesson-page .js-pdf-source{display:grid;gap:4px;margin:14px 0 0;padding:12px 14px;border:1px solid #e4d6ac;border-left:3px solid #c69a2c;border-radius:10px;color:#6b5a2d;background:#fffaf0;font-size:12px;line-height:1.5}
+.js-lesson-page .js-pdf-source span{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.js-lesson-page .js-pdf-source strong{color:#423817;font-size:13px}
+.js-lesson-page .js-pdf-topic-list{display:grid;gap:10px;margin:18px 0 22px}
+.js-lesson-page .js-pdf-topic{min-width:0;padding:16px 18px;border:1px solid #dfe5ed;border-radius:12px;background:#f8fafc}
+.js-lesson-page .js-pdf-topic h3{margin:0 0 8px;color:#26374d;font-size:15px;line-height:1.4}
+.js-lesson-page .js-pdf-topic p{margin:0;color:#435168;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.js-lesson-page .js-pdf-topic p+p{margin-top:9px}
+.js-lesson-page .js-pdf-subtopics{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.js-lesson-page .js-pdf-subtopics li{padding:10px 12px;border-left:2px solid #d4ad4b;border-radius:0 8px 8px 0;color:#45536a;background:#fffdf7;font-size:13px;line-height:1.6}
+.js-lesson-page .js-pdf-subtopics strong{color:#3b3219}
+.js-lesson-page .js-pdf-practice{margin:30px 0;padding:22px 24px;border:1px solid #e4d6ac;border-left:4px solid #c69a2c;border-radius:14px;color:#4b4636;background:linear-gradient(145deg,#fffdf7,#fff8e7)}
+.js-lesson-page .js-pdf-practice h2{margin:6px 0 8px;color:#302b1c;font-size:21px;line-height:1.3}
+.js-lesson-page .js-pdf-practice>p{margin:0;color:#625d4f;font-size:13px;line-height:1.65}
+.js-lesson-page .js-pdf-practice ol{display:grid;gap:9px;margin:16px 0 0;padding-left:22px}
+.js-lesson-page .js-pdf-practice li{padding-left:3px;color:#45483f;line-height:1.65}
+.js-lesson-page .js-pdf-teacher-note{margin-top:12px}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-source{border-color:#554a30;border-left-color:#d3a82e;color:#cabd95;background:#292a28}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-source strong{color:#f0dfa8}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-topic{border-color:#3b485d;background:#1c2738}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-topic h3{color:#f0d98c}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-topic p{color:#c6cfde}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-subtopics li{border-left-color:#b58b25;color:#c8d0dd;background:#252e3b}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-subtopics strong{color:#f0d98c}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-practice{border-color:#554a30;border-left-color:#d3a82e;color:#d0c8af;background:linear-gradient(145deg,#202a39,#2a2921)}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-practice h2{color:#f1e5bd}
+:root[data-theme="dark"] .js-lesson-page .js-pdf-practice>p,:root[data-theme="dark"] .js-lesson-page .js-pdf-practice li{color:#c9c4b4}
+@media(max-width:620px){.js-lesson-page .js-pdf-topic{padding:14px}.js-lesson-page .js-pdf-topic h3{font-size:14px}.js-lesson-page .js-pdf-topic p{font-size:13px}.js-lesson-page .js-pdf-practice{padding:18px}}
+
 /* Flat action controls keep the whole course visually consistent. */
 :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(button,a.v3-button,a.home-secondary,.js-lesson-nav a){box-shadow:none;transform:none;text-shadow:none}
 :is(.js-course-home,.js-lesson-page,.js-reference-page,.js-lessons-page) :is(button,a.v3-button,a.home-secondary,.js-lesson-nav a):hover{box-shadow:none;transform:none}
