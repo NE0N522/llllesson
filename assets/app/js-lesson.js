@@ -415,6 +415,26 @@
     }));
     card.querySelectorAll('[data-editor-host]').forEach((host) => host.addEventListener('focusin', () => ensureMount(card, example), { once: true }));
   });
+
+  // Prepare an example shortly before it enters the viewport. The editor stays
+  // lazy-loaded for performance, but students never meet an empty code panel.
+  if ('IntersectionObserver' in window) {
+    const editorObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        editorObserver.unobserve(entry.target);
+        const example = exampleMap.get(entry.target.dataset.jsExample);
+        if (example) ensureMount(entry.target, example);
+      });
+    }, { rootMargin: '220px 0px' });
+    examples.forEach((card) => editorObserver.observe(card));
+  } else {
+    examples.filter((card) => !card.hidden).forEach((card) => {
+      const example = exampleMap.get(card.dataset.jsExample);
+      if (example) ensureMount(card, example);
+    });
+  }
+
   root.querySelectorAll('[data-example-select]').forEach((button) => button.addEventListener('click', async () => {
     const [stepIndex, exampleIndex] = button.dataset.exampleSelect.split('-').map(Number);
     const stepRoot = button.closest('.js-step-examples');

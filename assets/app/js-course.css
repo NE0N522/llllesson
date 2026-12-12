@@ -404,6 +404,9 @@ body.js-course-home,body.js-lesson-page,body.js-reference-page{--js-accent:#d6a3
 :root[data-theme="dark"] .js-lessons-page .home-card:hover{border-color:#927634;background:#222c3c;box-shadow:none}
 :root[data-theme="dark"] .js-lessons-page .home-card-type{color:#f0d98c;background:#342e20}
 :root[data-theme="dark"] .js-lessons-page .home-card-topic-list code{border-color:#554a30;color:#f0d98c;background:#2b2930}
+.js-lessons-page .home-card:last-child:nth-child(3n+1){grid-column:2;width:100%}
+@media(max-width:820px){.js-lessons-page .home-card:last-child:nth-child(3n+1){grid-column:auto}.js-lessons-page .home-card:last-child:nth-child(2n+1){grid-column:1/-1;width:min(100%,560px);justify-self:center}}
+@media(max-width:560px){.js-lessons-page .home-card:last-child:nth-child(n){grid-column:auto;width:auto;justify-self:stretch}}
 .js-project-lesson-page .js-lesson-source{margin:10px 0 0;color:var(--v3-muted);font-size:12px;line-height:1.5}
 .js-project-lesson-page .js-lesson-source strong{color:var(--v3-ink)}
 :root[data-theme="dark"] .js-project-lesson-page .js-lesson-source strong{color:var(--v3-ink)}
